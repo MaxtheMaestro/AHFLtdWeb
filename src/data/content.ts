@@ -51,6 +51,9 @@ export type GalleryImage = {
 }
 
 export const communityImages = {
+  christmasFamilyVisit: "/images/community/christmas-2026-family-visit.jpg",
+  christmasCommunityVisit: "/images/community/christmas-2026-community-visit.jpg",
+  christmasGiftVisit: "/images/community/christmas-2026-gift-visit.jpg",
   outreachGroup: "/images/community/additional-outreach.jpg",
   fieldWork: "/images/community/field-work.jpg",
   paintingHome: "/images/community/painting-home.jpg",
@@ -119,8 +122,8 @@ export const programs: Program[] = [
     category: "Care",
     description:
       "Coordinated visits and direct support for families who need encouragement, essentials, and a steady reminder that they are not alone.",
-    image: communityImages.mealDelivery,
-    alt: "An Agape Hope volunteer holding prepared meals for delivery.",
+    image: communityImages.christmasCommunityVisit,
+    alt: "An Agape Hope team member spending time with children and a parent during the 2026 Christmas outreach.",
     objectPosition: "center",
   },
   {
@@ -144,6 +147,16 @@ export const programs: Program[] = [
 ]
 
 export const projects: Project[] = [
+  {
+    title: "Christmas Community Outreach 2026",
+    category: "Community",
+    date: "Christmas 2026",
+    description:
+      "Agape Hope team members shared Christmas gifts and spent time with children and families during the 2026 Christmas outreach.",
+    image: communityImages.christmasGiftVisit,
+    alt: "Two Agape Hope team members stand with two children holding a Christmas gift bag.",
+    objectPosition: "center 45%",
+  },
   {
     title: "Howells Content Home Repair After Hurricane Melissa",
     category: "Community",
@@ -182,8 +195,8 @@ export const storyBlocks = [
     title: "Whoever, whenever, and however we can.",
     description:
       "Agape Hope’s work is intentionally practical and responsive. The team shows up for families, young people, elders, and neighbors through essentials, encouragement, rebuilding support, and volunteer-led care that people can actually feel.",
-    image: communityImages.paintingHome,
-    alt: "A volunteer painting a home exterior during a community service project.",
+    image: communityImages.christmasFamilyVisit,
+    alt: "An adult holding a child chats with another community member during the 2026 Christmas outreach.",
     objectPosition: "center",
   },
   {
@@ -239,6 +252,27 @@ export const leadership: TeamMember[] = [
 ]
 
 export const galleryImages: GalleryImage[] = [
+  {
+    src: communityImages.christmasGiftVisit,
+    alt: "Two Agape Hope team members stand with two children holding a Christmas gift bag.",
+    title: "Christmas Gifts, 2026",
+    caption: "Team members share a Christmas gift with children during the 2026 community outreach.",
+    objectPosition: "center 45%",
+  },
+  {
+    src: communityImages.christmasCommunityVisit,
+    alt: "An Agape Hope team member spends time with children and a parent during Christmas outreach.",
+    title: "Christmas Community Visit",
+    caption: "The team connects with families during the 2026 Christmas project.",
+    objectPosition: "center 42%",
+  },
+  {
+    src: communityImages.christmasFamilyVisit,
+    alt: "An adult holding a child chats with another community member during the Christmas outreach.",
+    title: "Sharing Time With Families",
+    caption: "A moment of connection with families at the 2026 Christmas outreach.",
+    objectPosition: "center 45%",
+  },
   {
     src: communityImages.outreachGroup,
     alt: "Agape Hope volunteers and community members gathered at an outreach project.",
