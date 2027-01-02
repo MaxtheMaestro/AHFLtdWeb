@@ -1,5 +1,8 @@
 # Privacy Policy release — November 16, 2026
 
+> November 16 follow-up: production was inspected and is still serving a held-release artifact. See [missing-link investigation and activation steps](privacy-link-investigation-2026-11-16.md). The new mobile entry, emphasized footer/contact links and tests are ready locally; this follow-up did not deploy them.
+
+
 Prepared November 14, 2026. Repository: `/Users/jmaxr/AHFwebsite`. Branch: `fix/privacy-transparency-and-form-safety`.
 
 ## Current status

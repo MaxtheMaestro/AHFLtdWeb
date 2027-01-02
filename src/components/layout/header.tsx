@@ -2,6 +2,8 @@ import { Heart, Menu, X } from "lucide-react"
 import { AnimatePresence, motion } from "framer-motion"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { navLinks, siteConfig } from "../../config/site"
+import { isPrivacyPath } from "../../config/privacy"
+import { PrivacyLink } from "./privacy-link"
 import { Button } from "../ui/button"
 import { Container } from "../ui/container"
 import { cn } from "../../lib/utils"
@@ -12,6 +14,7 @@ function getHashFromHref(href: string) {
 
 export function Header({ homeLinks = false }: { homeLinks?: boolean }) {
   const resolveHref = (href: string) => homeLinks && href.startsWith("#") ? `/${href}` : href
+  const privacyActive = typeof window !== "undefined" && isPrivacyPath(window.location.pathname)
   const [open, setOpen] = useState(false)
   const [activeHref, setActiveHref] = useState(homeLinks ? "" : navLinks[0]?.href ?? "#top")
   const pendingHrefRef = useRef<string | null>(null)
@@ -185,6 +188,14 @@ export function Header({ homeLinks = false }: { homeLinks?: boolean }) {
                   {link.label}
                 </a>
               ))}
+              <PrivacyLink
+                current={privacyActive}
+                onClick={close}
+                className={cn(
+                  "rounded-card px-4 py-3 text-base font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                  privacyActive ? "bg-muted text-primary!" : "text-foreground! hover:bg-muted",
+                )}
+              />
               <Button asChild className="mt-2 w-full" onClick={close}>
                 <a href={resolveHref(siteConfig.donateHref)}>
                   <Heart size={17} aria-hidden="true" /> Donate now

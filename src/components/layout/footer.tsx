@@ -26,7 +26,7 @@ export function Footer({ homeLinks = false }: { homeLinks?: boolean }) {
                 {link.label}
               </a>
             ))}
-            <PrivacyLink className="text-sm text-white/78 hover:text-white" />
+            <PrivacyLink className="inline-flex min-h-11 w-fit items-center rounded-card text-sm font-semibold text-white! underline! decoration-white/60 underline-offset-4 hover:decoration-white" />
           </nav>
         </div>
         <div>

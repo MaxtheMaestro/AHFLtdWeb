@@ -26,7 +26,7 @@ export function ContactForm() {
         <h4 id="contact-privacy-heading" className="font-bold">{contactPrivacyNotice.title}</h4>
         {contactPrivacyNotice.paragraphs.map(paragraph => <p key={paragraph} className="mt-2">{paragraph}</p>)}
         <p className="mt-2">Email <a className="underline break-words" href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a> with privacy questions.</p>
-        <PrivacyLink allowPreview label="Read our full Privacy Policy" className="mt-2 inline-block underline" />
+        <PrivacyLink allowPreview label="Read our full Privacy Policy" className="mt-3 inline-flex min-h-11 items-center rounded-card font-bold text-primary! underline! decoration-primary/50 underline-offset-4 hover:text-primary-hover!" />
       </section>
       {provider ? <EmbeddedContactForm /> : <p role="status" className="rounded-card border border-border p-4">The embedded contact form is currently unavailable. Please use the standalone form or email below.</p>}
       <p className="text-sm leading-6">
