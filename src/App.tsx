@@ -56,7 +56,7 @@ function Hero() {
       />
 
       <Container className="grid gap-10 py-12 sm:py-16 lg:grid-cols-[0.92fr_1.08fr] lg:items-center lg:pb-28 lg:pt-14">
-        <motion.div {...fadeIn} className="relative z-10">
+        <motion.div {...fadeIn} initial={false} className="relative z-10">
           <p className="mb-4 inline-block max-w-full rounded-full border border-border bg-white/70 px-3 py-2 text-center text-[0.65rem] font-extrabold uppercase leading-5 tracking-[0.12em] text-foreground shadow-[0_12px_36px_rgba(43,35,32,0.08)] sm:mb-5 sm:px-4 sm:text-xs sm:tracking-[0.14em]">
             <span aria-hidden="true">🇯🇲</span>
             <span className="sm:hidden"> {hero.eyebrowCompact}</span>
@@ -103,13 +103,13 @@ function Hero() {
           </div>
         </motion.div>
 
-        <motion.div {...fadeIn} transition={{ ...fadeIn.transition, delay: 0.12 }} className="relative lg:justify-self-end">
+        <motion.div {...fadeIn} initial={false} className="relative lg:justify-self-end">
           <div
             aria-hidden="true"
             className="absolute -left-6 bottom-8 hidden h-28 w-32 bg-[radial-gradient(circle,rgba(122,25,19,0.18)_2px,transparent_3px)] [background-size:18px_18px] lg:block"
           />
           <div className="relative overflow-hidden rounded-[42%_58%_20%_28%/20%_24%_18%_34%] border border-white/70 bg-white p-2 shadow-[0_28px_90px_rgba(43,35,32,0.18)]">
-            <img src={hero.image} alt={hero.imageAlt} className="aspect-[4/3] w-full rounded-[36%_52%_18%_24%/18%_22%_16%_30%] object-cover object-center lg:max-w-3xl" />
+            <img src={hero.image} srcSet="/images/community/additional-outreach-800.jpg 800w, /images/community/additional-outreach.jpg 1600w" sizes="(min-width: 1024px) 50vw, 100vw" fetchPriority="high" decoding="async" alt={hero.imageAlt} className="aspect-[4/3] w-full rounded-[36%_52%_18%_24%/18%_22%_16%_30%] object-cover object-center lg:max-w-3xl" />
             <div className="absolute right-8 top-6 max-w-[18rem] rounded-[18px] bg-primary/92 px-5 py-4 text-white shadow-brand sm:right-10">
               <p className="flex items-center gap-2 font-display text-xl leading-none sm:text-2xl">
                 <Heart size={20} aria-hidden="true" /> Rooted in Jamaica.

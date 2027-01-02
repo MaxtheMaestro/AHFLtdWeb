@@ -129,13 +129,13 @@ export function Header({ homeLinks = false }: { homeLinks?: boolean }) {
             <span className="block max-w-[11.5rem] truncate font-brand text-[1.08rem] font-black leading-none text-primary min-[390px]:max-w-[14rem] min-[390px]:text-xl sm:hidden">
               {siteConfig.shortName}
             </span>
-            <span className="hidden truncate font-brand font-black leading-none text-primary sm:block sm:max-w-[18rem] sm:text-2xl lg:max-w-[17rem] lg:text-xl xl:max-w-none xl:text-2xl">
+            <span className="hidden font-brand font-black leading-none text-primary sm:block sm:text-2xl lg:text-xl xl:text-2xl">
               {siteConfig.brandLockup}
             </span>
           </span>
         </a>
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-1 xl:flex">
           {navLinks.map((link) => {
             const active = activeHref === link.href
 
@@ -163,13 +163,13 @@ export function Header({ homeLinks = false }: { homeLinks?: boolean }) {
           })}
         </nav>
 
-        <div className="hidden lg:block">
+        <div className="hidden xl:block">
           <DisabledDonateButton className="whitespace-nowrap" />
         </div>
 
         <button
           type="button"
-          className="grid h-11 w-11 place-items-center rounded-full border border-border bg-white text-foreground md:hidden"
+          className="grid h-11 w-11 place-items-center rounded-full border border-border bg-white text-foreground xl:hidden"
           aria-label={open ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={open}
           aria-controls="mobile-menu"
@@ -184,7 +184,7 @@ export function Header({ homeLinks = false }: { homeLinks?: boolean }) {
           <motion.nav
             id="mobile-menu"
             aria-label="Mobile navigation"
-            className="border-t border-border bg-background md:hidden"
+            className="border-t border-border bg-background xl:hidden"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
