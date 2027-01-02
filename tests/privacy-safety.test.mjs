@@ -90,6 +90,23 @@ test('held policy route and navigation expose no policy content in production', 
   assert.doesNotMatch(html, /Who We Are|development preview|DRAFT ONLY/)
   assert.equal(renderToStaticMarkup(createElement(PrivacyLink)), '')
 })
+test('held production footer and form omit policy links even when preview is requested', async () => {
+  const { Footer } = await server.ssrLoadModule('/src/components/layout/footer.tsx')
+  const { ContactForm } = await server.ssrLoadModule('/src/components/domain/contact-form.tsx')
+  const { PrivacyLink } = await server.ssrLoadModule('/src/components/layout/privacy-link.tsx')
+  assert.doesNotMatch(renderToStaticMarkup(createElement(Footer)), /href="\/privacy-policy"/)
+  assert.doesNotMatch(renderToStaticMarkup(createElement(ContactForm)), /href="\/privacy-policy"/)
+  assert.equal(renderToStaticMarkup(createElement(PrivacyLink, {allowPreview:true, current:true})), '')
+})
+test('published shared link has an explicit label, absolute route and current-page semantics', async () => {
+  const published = await modules('', true)
+  const { PrivacyLink } = await published.ssrLoadModule('/src/components/layout/privacy-link.tsx')
+  const html = renderToStaticMarkup(createElement(PrivacyLink, {current:true}))
+  assert.match(html, /href="\/privacy-policy"/)
+  assert.match(html, /aria-current="page"/)
+  assert.match(html, />Privacy Policy<\/a>/)
+  assert.doesNotMatch(renderToStaticMarkup(createElement(PrivacyLink)), /aria-current/)
+})
 test('published policy renders 12 sections, dates and permanent link without internal material', async () => {
   const published = await modules('', true)
   const { default: Page } = await published.ssrLoadModule('/src/pages/privacy-policy.tsx')

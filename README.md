@@ -21,6 +21,12 @@ On/after November 16, an administrator must deploy a fresh release build. Keep P
 
 Follow the [November 16 release and maintenance guide](docs/privacy-release-2026-11-16.md) for exact commands, Vercel/Tally actions, configuration map, verification and rollback. The guide records the administrator confirmations separately from independent technical testing. No source/document draft labels are included in the released policy.
 
+## Missing production privacy links
+
+The footer, contact notice and mobile menu use the same build-time publication flag. If all policy links are absent and `/privacy-policy` says “Page unavailable”, the deployed artifact is held. Set `PRIVACY_RELEASE=1` for the correct Vercel **Production** environment and deploy a fresh build of the reviewed source. Changing the variable, waiting for the date, or promoting an old held artifact does not alter that artifact. The development server is a preview and does not enable production publication.
+
+See the [November 16 link investigation and exact production steps](docs/privacy-link-investigation-2026-11-16.md) for observed evidence, verification limits, mobile navigation changes and test results.
+
 ## Checks
 
 - `npm run lint`
