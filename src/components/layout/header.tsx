@@ -12,6 +12,27 @@ function getHashFromHref(href: string) {
   return href.startsWith("#") ? href : ""
 }
 
+function DisabledDonateButton({ className }: { className?: string }) {
+  return (
+    <Button
+      type="button"
+      disabled
+      variant="outline"
+      size="lg"
+      className={cn(
+        "cursor-not-allowed border-slate-300 bg-slate-200 text-slate-500 shadow-none disabled:opacity-100",
+        className,
+      )}
+      aria-label="Donate now, currently unavailable"
+    >
+      <span className="inline-flex items-center gap-2 blur-[0.5px]" aria-hidden="true">
+        <Heart size={17} /> Donate now
+      </span>
+      <span className="text-xs font-medium">Coming soon</span>
+    </Button>
+  )
+}
+
 export function Header({ homeLinks = false }: { homeLinks?: boolean }) {
   const resolveHref = (href: string) => homeLinks && href.startsWith("#") ? `/${href}` : href
   const privacyActive = typeof window !== "undefined" && isPrivacyPath(window.location.pathname)
@@ -143,11 +164,7 @@ export function Header({ homeLinks = false }: { homeLinks?: boolean }) {
         </nav>
 
         <div className="hidden lg:block">
-          <Button asChild size="lg" className="whitespace-nowrap shadow-brand">
-            <a href={resolveHref(siteConfig.donateHref)}>
-              <Heart size={17} aria-hidden="true" /> Donate now
-            </a>
-          </Button>
+          <DisabledDonateButton className="whitespace-nowrap" />
         </div>
 
         <button
@@ -196,11 +213,7 @@ export function Header({ homeLinks = false }: { homeLinks?: boolean }) {
                   privacyActive ? "bg-muted text-primary!" : "text-foreground! hover:bg-muted",
                 )}
               />
-              <Button asChild className="mt-2 w-full" onClick={close}>
-                <a href={resolveHref(siteConfig.donateHref)}>
-                  <Heart size={17} aria-hidden="true" /> Donate now
-                </a>
-              </Button>
+              <DisabledDonateButton className="mt-2 w-full" />
             </Container>
           </motion.nav>
         ) : null}
